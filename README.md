@@ -14,7 +14,7 @@ Application web gratuite pour apprendre 9 langues : français, anglais, espagnol
 
 Télécharger le dépôt puis ouvrir `index.html` (sous Windows : double-clic sur `demarrer.bat`).
 
-La prononciation audio utilise les voix installées sur l'appareil.
+Chaque mot, phrase et lettre a sa prononciation enregistrée, avec une voix propre à chaque langue (dossier `audio/`, voir [CREDITS.md](CREDITS.md)). Rien à installer, et cela marche hors ligne.
 
 ## Contribuer
 

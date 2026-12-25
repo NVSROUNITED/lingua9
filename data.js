@@ -128,3 +128,6 @@ const TIPS = {
  zh:{fr:["Le ton change le sens : mā (mère) et mǎ (cheval).","Les verbes ne se conjuguent pas."],en:["Tone changes meaning: mā (mother), mǎ (horse).","Verbs never conjugate."],ar:["النغمة تغير المعنى: mā الأم و mǎ الحصان.","الأفعال لا تتصرف."]},
  ja:{fr:["Le verbe se place à la fin de la phrase.","Trois écritures : hiragana, katakana, kanji."],en:["The verb comes at the end of the sentence.","Three scripts: hiragana, katakana, kanji."],ar:["يأتي الفعل في آخر الجملة.","ثلاثة أنظمة كتابة: هيراغانا وكاتاكانا وكانجي."]}
 };
+
+/* Mot prononcé quand on touche un son */
+const ALPHA_EX={"fr": ["été", "mère", "fête", "garçon", "là", "où", "roi", "loup", "bateau", "chat", "montagne", "grand", "bon", "vin"], "en": ["think", "shop", "chair", "see", "moon", "night", "now", "phone", "knife", "when"], "es": ["niño", "calle", "jamón", "hola", "perro", "chico", "queso", "guerra", "zapato", "vino"], "pt": ["manhã", "põe", "praça", "filho", "vinho", "chuva", "janela", "rio", "livro", "noite"], "zh": ["", "", "", "", "", "七", "西", "鸡", "中", "菜", "字", "人", "女"]};
