@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lingua 9 — apprendre 9 langues</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1c2033;--mut:#666c82;--line:#e4e0d6;--acc:#3d4fd1;--acc2:#e4694a;--ok:#18864b;--bad:#c92a2a;--sh:0 1px 2px #1c20330d,0 8px 24px #1c20330d}
+@media(prefers-color-scheme:dark){:root{--bg:#12141f;--card:#1b1e2d;--ink:#eceef7;--mut:#9ea4bd;--line:#2c3044;--acc:#8c9bff;--acc2:#ff8d70;--ok:#4cc98a;--bad:#ff7b7b;--sh:none}}
+:root[data-theme="dark"]{--bg:#12141f;--card:#1b1e2d;--ink:#eceef7;--mut:#9ea4bd;--line:#2c3044;--acc:#8c9bff;--acc2:#ff8d70;--ok:#4cc98a;--bad:#ff7b7b;--sh:none}
+:root[data-theme="light"]{--bg:#f6f4ef;--card:#fff;--ink:#1c2033;--mut:#666c82;--line:#e4e0d6;--acc:#3d4fd1;--acc2:#e4694a;--ok:#18864b;--bad:#c92a2a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,"Noto Sans",sans-serif;padding-bottom:40px}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+button:hover{border-color:var(--acc)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.primary{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600}
+.wrap{max-width:1000px;margin:auto;padding:0 18px}
+header{border-bottom:1px solid var(--line);background:var(--card);margin-bottom:26px}
+header .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding-block:12px}
+.logo{font:700 22px Georgia,serif;background:none;border:0;padding:0;margin-inline-end:auto}
+.logo b{color:var(--acc2)}
+.stat{font-weight:600;font-size:14px;white-space:nowrap}
+select{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 8px}
+label.sel{font-size:13px;color:var(--mut)}
+h1{font:700 clamp(28px,5vw,42px)/1.15 Georgia,serif;margin-bottom:8px}
+h2{font:700 21px Georgia,serif;margin:30px 0 12px}
+.mut{color:var(--mut)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--sh);text-align:start}
+.langs{margin-top:22px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.lang{display:flex;flex-direction:column;gap:8px;transition:transform .15s}
+.lang:hover{transform:translateY(-3px)}
+.glyph{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;color:#fff;font:700 28px Georgia,serif}
+.bar{height:7px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.unit{display:flex;gap:14px;align-items:center}
+.unit .ic{font-size:30px}
+.unit div{flex:1;min-width:0}
+.stage{max-width:620px;margin:auto;text-align:center}
+.flash{min-height:270px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;padding:30px}
+.big{font-size:clamp(32px,7vw,50px);font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.rom{color:var(--acc2);font-style:italic}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.opts button{min-height:64px;font-size:19px}
+@media(max-width:520px){.opts{grid-template-columns:1fr}}
+.good{background:var(--ok)!important;color:var(--bg)!important;border-color:var(--ok)!important}
+.wrong{background:var(--bad)!important;color:var(--bg)!important;border-color:var(--bad)!important}
+.done{opacity:.35;pointer-events:none}
+.sel-on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.slot{min-height:60px;border-bottom:2px dashed var(--line);margin-top:20px;font-size:30px;font-weight:700}
+.tiles button{font-size:24px;min-width:52px}
+.letters{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
+.letters button{display:flex;flex-direction:column;align-items:center;padding:10px 4px}
+.letters b{font-size:28px}
+.letters small{color:var(--mut);font-size:12px;line-height:1.3}
+table{width:100%;border-collapse:collapse}
+td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.say{padding:4px 10px}
+[dir="rtl"]{font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,sans-serif}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <button class="logo" id="home">Lingua<b>9</b></button>
+ <span class="stat" id="stats"></span>
+ <label class="sel"><span id="l-from"></span> <select id="from"></select></label>
+</div></header>
+<main class="wrap" id="app" aria-live="polite"></main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
